@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Old Beard Tech Guy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: dark intro band + single-column request form, services as selectable chips */
+:root{
+  --bg:#F6F9FA; --surface:#FFFFFF; --fg:#12202B; --muted:#4A5963; --line:#CBD6DC;
+  --hero:#0F2A3D; --hero-fg:#FFFFFF; --accent:#14917A; --accent-fg:#FFFFFF; --accent-soft:#E3F4F0;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C171F; --surface:#13222C; --fg:#E8EEF2; --muted:#A3B2BC; --line:#2B3E4A;
+  --hero:#0A1A24; --hero-fg:#FFFFFF; --accent:#3CD0B3; --accent-fg:#0C171F; --accent-soft:#16342F; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0C171F; --surface:#13222C; --fg:#E8EEF2; --muted:#A3B2BC; --line:#2B3E4A;
+  --hero:#0A1A24; --hero-fg:#FFFFFF; --accent:#3CD0B3; --accent-fg:#0C171F; --accent-soft:#16342F; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--hero);color:var(--hero-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 40px);padding-bottom:36px}
+.brand{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7FE3D0}
+.tag{font-size:16px;font-weight:600;color:#D5E3EC;margin-top:4px}
+h1{font-size:clamp(34px,8vw,54px);line-height:1.04;letter-spacing:-.025em;font-weight:800;margin:14px 0 12px;text-wrap:balance}
+.hero p{margin:0;color:#D5E3EC;font-size:18px;max-width:52ch}
+.badge{display:inline-block;margin-top:18px;background:#7FE3D0;color:#0F2A3D;font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px}
+main{padding-block:28px 40px}
+form{display:flex;flex-direction:column;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,label.l{font-weight:600;font-size:15px;margin-bottom:6px;display:block;padding:0}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{min-width:0}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,.chip input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:flex;gap:10px;flex-wrap:wrap}
+.chip{position:relative;display:block}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:flex;align-items:center;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:15px}
+.chip input:checked+span{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hint{color:var(--muted);font-size:14px;margin:0}
+button.go{font:inherit;font-weight:700;background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:14px 22px;min-height:48px;cursor:pointer}
+button.alt{font:inherit;font-weight:600;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.result{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.result h2{font-size:24px;margin:0}
+.result textarea{min-height:200px;font-size:14px}
+.contact{background:var(--accent-soft);border-radius:8px;padding:14px 16px;font-size:15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:28px;font-size:14.5px}
+.note h2{font-size:16px;margin:0 0 4px}
+.note p{margin:0}
+footer{color:var(--muted);font-size:14px;padding-block:0 32px}
+@media (max-width:520px){.row,.grid{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="brand">The Old Beard Tech Guy</div>
+  <div class="tag">IT &amp; Cybersecurity for Lethbridge</div>
+  <h1>Request a free IT quote.</h1>
+  <p>Computer and network support, backups, security checks, safer logins, spreadsheets and automation for Lethbridge businesses and homes. Tell me what you need and I will get back to you with a price and a timeline.</p>
+  <span class="badge">Free quotes, no obligation</span>
+</div></header>
+
+<main class="wrap">
+<form id="pedido" novalidate>
+  <fieldset>
+    <legend>Service for</legend>
+    <div class="seg">
+      <label class="chip"><input type="radio" name="tipo" value="Business" checked><span>Business</span></label>
+      <label class="chip"><input type="radio" name="tipo" value="Home"><span>Home</span></label>
+    </div>
+  </fieldset>
+
+  <div class="row">
+    <div class="field"><label class="l" for="nome">Your name</label><input type="text" id="nome" name="nome" autocomplete="name" required></div>
+    <div class="field"><label class="l" for="empresa">Business name (optional)</label><input type="text" id="empresa" name="empresa" autocomplete="organization"></div>
+  </div>
+  <div class="row">
+    <div class="field"><label class="l" for="tel">Phone / WhatsApp</label><input type="tel" id="tel" name="tel" autocomplete="tel" required></div>
+    <div class="field"><label class="l" for="email">Email (optional)</label><input type="email" id="email" name="email" autocomplete="email"></div>
+  </div>
+
+  <fieldset>
+    <legend>What do you need?</legend>
+    <div class="grid" id="servicos"></div>
+  </fieldset>
+
+  <div class="field">
+    <label class="l" for="detalhes">Tell me about the problem or what you would like</label>
+    <textarea id="detalhes" name="detalhes" placeholder="Can't describe it? That's fine. Write whatever you notice, such as 'the register computer freezes in the afternoon', and we can work out the cause together."></textarea>
+  </div>
+
+  <div class="row">
+    <div class="field"><label class="l" for="urgencia">How urgent is it?</label>
+      <select id="urgencia" name="urgencia">
+        <option>This week is fine</option><option>Urgent (today or tomorrow)</option><option>No rush</option>
+      </select></div>
+    <div class="field"><label class="l" for="horario">Best time to reach you</label>
+      <select id="horario" name="horario">
+        <option>Morning</option><option>Afternoon</option><option>Evening</option><option>Any time</option>
+      </select></div>
+  </div>
+
+  <p class="hint" id="erro" role="alert" hidden></p>
+  <div><button class="go" type="submit">Request my quote</button></div>
+  <p class="hint">I use your details only to answer your request.</p>
+</form>
+
+<section class="result" id="resultado" hidden aria-live="polite">
+  <h2 id="res-titulo">Your request is ready</h2>
+  <p id="res-texto" style="margin:0"></p>
+  <textarea id="res-msg" readonly aria-label="Request text"></textarea>
+  <div class="contact">Send it by text or WhatsApp to <b>(587) 821-5378</b> or by email to <b>TheOldBeardTechGuy@gmail.com</b>.</div>
+  <div class="actions">
+    <button class="go" type="button" id="copiar">Copy text</button>
+    <button class="alt" type="button" id="novo">Make another request</button>
+  </div>
+</section>
+
+<aside class="note">
+  <h2>A note on AI tools and sensitive data</h2>
+  <p>Please do not paste passwords, customer or employee personal information, financial records or confidential documents into AI tools: the provider may store or review them. If you are not sure what is safe to share, ask me.</p>
+</aside>
+</main>
+
+<footer class="wrap">The Old Beard Tech Guy · IT &amp; Cybersecurity for Lethbridge · (587) 821-5378 · TheOldBeardTechGuy@gmail.com · <a href="https://www.linkedin.com/in/eisoares" style="color:inherit">LinkedIn</a></footer>
+
+<script>
+// To receive requests by email once this page is hosted, paste your form endpoint here
+// (Formspree, Netlify Forms, a Google Apps Script URL, etc.). Empty = the page builds a text to copy and send.
+var ENDPOINT = "";
+
+var SERVICOS = [
+  "Computer maintenance","Reinstall and data backup","Software installation","Virus / slowdown removal",
+  "Router and Wi-Fi setup","Printers and shared devices","Guest Wi-Fi for customers","Vulnerability scanning",
+  "Penetration testing (authorized)","Hardening of computers and router","Simple log monitoring","3-2-1 backup with restore test",
+  "Passwords, MFA and staff access","Anti-phishing training","Custom spreadsheets","Task automation","Other / not sure"
+];
+var box = document.getElementById("servicos");
+SERVICOS.forEach(function(s, i){
+  var l = document.createElement("label"); l.className = "chip";
+  var inp = document.createElement("input"); inp.type = "checkbox"; inp.name = "servico"; inp.value = s; inp.id = "sv" + i;
+  var sp = document.createElement("span"); sp.textContent = s;
+  l.appendChild(inp); l.appendChild(sp); box.appendChild(l);
+});
+
+var form = document.getElementById("pedido"), erro = document.getElementById("erro"), res = document.getElementById("resultado");
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function montar(){
+  var tipo = form.querySelector('input[name="tipo"]:checked').value;
+  var sv = Array.prototype.map.call(form.querySelectorAll('input[name="servico"]:checked'), function(c){ return c.value; });
+  var linhas = ["IT QUOTE REQUEST", "Name: " + val("nome"), "Service for: " + tipo];
+  if (val("empresa")) linhas.push("Business: " + val("empresa"));
+  linhas.push("Phone/WhatsApp: " + val("tel"));
+  if (val("email")) linhas.push("Email: " + val("email"));
+  linhas.push("Services: " + (sv.length ? sv.join(", ") : "not specified"));
+  if (val("detalhes")) linhas.push("Details: " + val("detalhes"));
+  linhas.push("Urgency: " + val("urgencia"), "Best time to reach: " + val("horario"));
+  return { texto: linhas.join("\n"), dados: { nome: val("nome"), tipo: tipo, empresa: val("empresa"), tel: val("tel"), email: val("email"), servicos: sv, detalhes: val("detalhes"), urgencia: val("urgencia"), horario: val("horario") } };
+}
+
+function mostrar(titulo, texto, msg){
+  document.getElementById("res-titulo").textContent = titulo;
+  document.getElementById("res-texto").textContent = texto;
+  document.getElementById("res-msg").value = msg;
+  form.hidden = true; res.hidden = false; res.scrollIntoView({block:"start"});
+}
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  erro.hidden = true;
+  if (!val("nome") || !val("tel")) {
+    erro.textContent = "Please enter your name and a phone number or WhatsApp so I can reach you.";
+    erro.hidden = false; (val("nome") ? document.getElementById("tel") : document.getElementById("nome")).focus(); return;
+  }
+  var p = montar();
+  var fallback = function(){ mostrar("Your request is ready", "Copy the text below and send it using one of the contacts shown. That way I get everything at once.", p.texto); };
+  if (!ENDPOINT) { fallback(); return; }
+  fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(p.dados) })
+    .then(function(r){ if (!r.ok) throw new Error("http"); mostrar("Request sent", "I received your details and will contact you at the time you chose. A copy is below.", p.texto); })
+    .catch(fallback);
+});
+
+document.getElementById("copiar").addEventListener("click", function(){
+  var t = document.getElementById("res-msg"), b = this;
+  function ok(){ b.textContent = "Text copied"; }
+  function sel(){ t.focus(); t.select(); b.textContent = "Selected: use your device's Copy"; }
+  try { navigator.clipboard.writeText(t.value).then(ok, sel); } catch (x) { sel(); }
+});
+document.getElementById("novo").addEventListener("click", function(){
+  form.reset(); res.hidden = true; form.hidden = false; document.getElementById("copiar").textContent = "Copy text"; window.scrollTo(0,0);
+});
+</script>
+
+</body>
+</html>
